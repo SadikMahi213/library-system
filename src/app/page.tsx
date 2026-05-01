@@ -4,13 +4,26 @@ import { Book } from '@/lib/models/book';
 import BookCard from '@/components/BookCard';
 
 export default async function Home() {
-  await connectDB();
-  const books = await Book.find().limit(4).lean();
-  
-  const serializedBooks = books.map(book => ({
-    ...book,
-    _id: book._id.toString(),
-  }));
+  let serializedBooks: Array<{
+    _id: string;
+    title: string;
+    author: string;
+    description: string;
+    category: 'Story' | 'Tech' | 'Science';
+    available_quantity: number;
+    image_url: string;
+  }> = [];
+
+  try {
+    await connectDB();
+    const books = await Book.find().limit(4).lean();
+    serializedBooks = books.map(book => ({
+      ...book,
+      _id: book._id.toString(),
+    }));
+  } catch (error) {
+    console.log('Database not available, showing empty state');
+  }
 
   return (
     <div className="animate-fade-in">
@@ -45,11 +58,17 @@ export default async function Home() {
 
       <section className="py-16 px-4 container mx-auto">
         <h2 className="text-3xl font-bold text-center mb-12">Featured Books</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {serializedBooks.map((book) => (
-            <BookCard key={book._id} book={book} />
-          ))}
-        </div>
+        {serializedBooks.length > 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {serializedBooks.map((book) => (
+              <BookCard key={book._id} book={book} />
+            ))}
+          </div>
+        ) : (
+          <p className="text-center text-lg text-base-content/60">
+            Connect to database to see featured books
+          </p>
+        )}
         <div className="text-center mt-8">
           <Link href="/books" className="btn btn-outline btn-primary">
             View All Books

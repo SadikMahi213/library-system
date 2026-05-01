@@ -5,10 +5,10 @@ import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 
 export default function ProfilePage() {
-  const { data: session, isLoading } = useSession();
+  const { data: session, isPending } = useSession();
   const router = useRouter();
 
-  if (isLoading) {
+  if (isPending) {
     return <div className="text-center py-20">Loading...</div>;
   }
 

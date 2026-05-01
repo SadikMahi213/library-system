@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
-import { Book } from '@/lib/models/book';
-import { connectDB } from '@/lib/db';
+import { Book } from '../src/lib/models/book';
+import { connectDB } from '../src/lib/db';
 
 const dummyBooks = [
   {

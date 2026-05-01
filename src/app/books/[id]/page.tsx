@@ -4,13 +4,17 @@ import { auth } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 import Image from 'next/image';
 import BorrowButton from '@/components/BorrowButton';
+import { headers } from 'next/headers';
 
 interface BookPageProps {
   params: Promise<{ id: string }>;
 }
 
 export default async function BookPage({ params }: BookPageProps) {
-  const session = await auth();
+  const headersList = await headers();
+  const session = await auth.api.getSession({
+    headers: headersList,
+  });
   
   if (!session) {
     redirect('/login');

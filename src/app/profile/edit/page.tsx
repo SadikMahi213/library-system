@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { authClient } from '@/lib/auth-client';
 
 export default function EditProfilePage() {
-  const { data: session, isLoading } = useSession();
+  const { data: session, isPending } = useSession();
   const router = useRouter();
   const [name, setName] = useState('');
   const [imageUrl, setImageUrl] = useState('');
@@ -20,7 +20,7 @@ export default function EditProfilePage() {
     }
   }, [session]);
 
-  if (isLoading) return <div className="text-center py-20">Loading...</div>;
+  if (isPending) return <div className="text-center py-20">Loading...</div>;
   if (!session?.user) {
     router.push('/login');
     return null;

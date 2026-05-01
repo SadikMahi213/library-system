@@ -1,8 +1,17 @@
 import Link from 'next/link';
-import { IBook } from '@/lib/models/book';
+
+interface Book {
+  _id: string;
+  title: string;
+  author: string;
+  description: string;
+  category: 'Story' | 'Tech' | 'Science';
+  available_quantity: number;
+  image_url: string;
+}
 
 interface BookCardProps {
-  book: IBook;
+  book: Book;
 }
 
 export default function BookCard({ book }: BookCardProps) {
