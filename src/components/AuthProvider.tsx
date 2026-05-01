@@ -1,7 +1,18 @@
 'use client';
 
-import { SessionProvider } from 'next-auth/react';
+import { useEffect, useState } from 'react';
+import { authClient } from '@/lib/auth-client';
 
 export default function AuthProvider({ children }: { children: React.ReactNode }) {
-  return <SessionProvider>{children}</SessionProvider>;
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) {
+    return null;
+  }
+
+  return <>{children}</>;
 }
